@@ -1,0 +1,28 @@
+12-26 18:27:26.043  3385  3385 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-26 18:27:26.112  3385  3385 I FirebaseInitProvider: FirebaseApp initialization successful
+12-26 18:27:26.314  3385  3504 D FlutterJNI: Beginning load of flutter...
+12-26 18:27:26.430  3385  3504 D FlutterJNI: flutter (null) was loaded normally!
+12-26 18:27:27.499  3385  3502 W le.meal_recipes: Long monitor contention with owner Firebase Background Thread #0 (3484) at java.lang.Void com.google.firebase.heartbeatinfo.DefaultHeartBeatController.lambda$registerHeartBeat$0$com-google-firebase-heartbeatinfo-DefaultHeartBeatController()(DefaultHeartBeatController.java:71) waiters=1 in java.lang.Void com.google.firebase.heartbeatinfo.DefaultHeartBeatController.lambda$registerHeartBeat$0$com-google-firebase-heartbeatinfo-DefaultHeartBeatController() for 1.252s
+12-26 18:27:27.545  3385  3500 W le.meal_recipes: Long monitor contention with owner Firebase Background Thread #0 (3484) at java.lang.Void com.google.firebase.heartbeatinfo.DefaultHeartBeatController.lambda$registerHeartBeat$0$com-google-firebase-heartbeatinfo-DefaultHeartBeatController()(DefaultHeartBeatController.java:71) waiters=2 in java.lang.Void com.google.firebase.heartbeatinfo.DefaultHeartBeatController.lambda$registerHeartBeat$0$com-google-firebase-heartbeatinfo-DefaultHeartBeatController() for 1.224s
+12-26 18:27:27.566  3385  3499 W le.meal_recipes: Long monitor contention with owner Firebase Background Thread #0 (3484) at java.lang.Void com.google.firebase.heartbeatinfo.DefaultHeartBeatController.lambda$registerHeartBeat$0$com-google-firebase-heartbeatinfo-DefaultHeartBeatController()(DefaultHeartBeatController.java:71) waiters=0 in java.lang.Void com.google.firebase.heartbeatinfo.DefaultHeartBeatController.lambda$registerHeartBeat$0$com-google-firebase-heartbeatinfo-DefaultHeartBeatController() for 1.327s
+12-26 18:27:28.306  3385  3505 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/kernel_blob.bin
+12-26 18:27:28.306  3385  3505 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/vm_snapshot_data
+12-26 18:27:28.436  3385  3505 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/isolate_snapshot_data
+12-26 18:27:28.484  3385  3385 W IntentUtils: Intent verification failed: The intent Intent { flg=0x10000000 cmp=com.example.meal_recipes/.MainActivity } (with extras: []) sent to com.example.meal_recipes/.MainActivity was not sent by this app. This intent will be IGNORED in release builds to prevent security vulnerabilities. If this launch was internal, see https://docs.flutter.dev/release/breaking-changes/stricter-android-entrypoint-intent-verification for migration options.
+12-26 18:27:28.753  3385  3704 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-26 18:27:29.061  3385  3727 I flutter : The Dart VM service is listening on http://127.0.0.1:36847/UbcMYa5wUf0=/
+12-26 18:27:30.014  3385  3385 D FlutterRenderer: Width is zero. 0,0
+12-26 18:27:30.832  3385  3385 D FlutterRenderer: Width is zero. 0,0
+12-26 18:27:30.872  3385  3385 D FlutterJNI: Sending viewport metrics to the engine.
+12-26 18:27:31.247  3385  3385 D FlutterJNI: Sending viewport metrics to the engine.
+12-26 18:27:35.919  1886  2905 E FirebaseInstanceId: Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
+12-26 18:27:35.928  1850  2296 E FirebaseInstanceId: Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
+12-26 18:27:35.964  3385  3385 D FlutterJNI: Sending viewport metrics to the engine.
+12-26 18:27:36.309  3385  3496 E FirebaseMessaging: Topic sync or token retrieval failed on hard failure exceptions: FCM Registration failed!. Won't retry the operation.
+12-26 18:27:37.947  3901  3989 E FirebaseInstanceId: Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
+12-26 18:28:00.505  4301  4402 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-26 18:28:00.509  4301  4794 I BugleNetwork: FirebaseRegistrationStartupTask: Enabling Firebase component
+12-26 18:28:02.446  4301  4861 I BugleNetwork: NewLightTickleFcmHandler: Handling firebase new token
+12-26 18:28:02.449  4301  4776 I BugleNetwork: NewLightTickleFcmHandler: Successfully handled firebase new token.
+12-26 18:28:02.526  4301  4861 I BugleNetwork: NewLightTickleFcmHandler: Handling firebase new token
+12-26 18:28:02.528  4301  4776 I BugleNetwork: NewLightTickleFcmHandler: Successfully handled firebase new token.

@@ -22,4 +22,12 @@ class Meal {
       category: json['strCategory'] as String?,
     );
   }
+
+  /// Истиот формат како API-то, за зачувување на омилените рецепти.
+  Map<String, dynamic> toJson() => {
+    'idMeal': id,
+    'strMeal': name,
+    'strMealThumb': thumbnail,
+    'strCategory': category,
+  };
 }

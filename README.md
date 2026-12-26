@@ -1,43 +1,69 @@
-# Рецепти — Лабораториска вежба 2
+# Рецепти — Лабораториска вежба 3
 
-Flutter апликација за прикажување на рецепти со користење на API од
-[TheMealDB](https://www.themealdb.com/api.php).
+Надградба на апликацијата од Лабораториска вежба 2: Flutter апликација за
+рецепти со API од [TheMealDB](https://www.themealdb.com/api.php), со омилени
+рецепти, Firebase и нотификации.
 
-## Функционалности
+## Ново во оваа вежба
 
-1. **Листа од категории** (почетен екран) — картички со слика, име и краток
-   опис на секоја категорија, со пребарување по име.
-   `categories.php`
-2. **Јадења по категорија** — grid со слика и име на секое јадење, со
-   пребарување во рамки на избраната категорија.
-   `filter.php?c={category}` и `search.php?s={query}`
-3. **Детален рецепт** — слика, име, состојки со количини, инструкции и
-   YouTube линк (ако постои).
-   `lookup.php?i={id}`
-4. **Рандом рецепт на денот** — копче во AppBar на почетниот екран што отвора
-   целосен рандом рецепт, со можност за вчитување на друг.
-   `random.php`
+1. **Омилени рецепти**
+   - Копче (срце) на секоја картичка со јадење и на деталниот рецепт.
+   - Нов екран „Омилени рецепти", достапен од копчето во AppBar на почетниот
+     екран.
+   - Омилените се чуваат локално на уредот (`shared_preferences`).
+2. **Firebase**
+   - Проектот е регистриран на Firebase конзолата и поврзан со апликацијата
+     за Android и web (`lib/firebase_options.dart`,
+     `android/app/google-services.json`).
+3. **Нотификации**
+   - Екран „Потсетник" (ѕвонче во AppBar): вклучување на дневен потсетник,
+     избор на време и тест нотификација.
+   - Локална нотификација секој ден во избраното време (стандардно 12:00)
+     што потсетува да се види рандом рецептот на денот. Клик на
+     нотификацијата го отвора рандом рецептот.
+   - Firebase Cloud Messaging: уредот се претплатува на темата
+     `daily_recipe`, па push порака испратена од Firebase конзолата исто така
+     го отвора рецептот на денот.
+   - Во browser нема закажани нотификации, па таму потсетникот се прикажува
+     само додека апликацијата е отворена.
+
+## Од претходната вежба
+
+- Листа од категории со пребарување (`categories.php`)
+- Јадења по категорија во grid, со пребарување (`filter.php`, `search.php`)
+- Детален рецепт со состојки, инструкции и YouTube линк (`lookup.php`)
+- Рандом рецепт на денот од AppBar (`random.php`)
 
 ## Структура на кодот
 
 ```
 lib/
 ├── main.dart
+├── firebase_options.dart
 ├── models/
 │   ├── category.dart
 │   ├── meal.dart
-│   └── meal_detail.dart
+│   ├── meal_detail.dart
+│   └── reminder_settings.dart
 ├── services/
-│   └── api_service.dart
+│   ├── api_service.dart
+│   ├── favorites_service.dart
+│   ├── navigation_service.dart
+│   ├── notification_service.dart
+│   └── push_service.dart
 ├── screens/
 │   ├── categories_screen.dart
+│   ├── favorites_screen.dart
+│   ├── meal_detail_screen.dart
 │   ├── meals_screen.dart
-│   └── meal_detail_screen.dart
+│   └── reminder_screen.dart
 └── widgets/
     ├── app_network_image.dart
     ├── category_card.dart
+    ├── favorite_button.dart
     ├── ingredients_list.dart
     ├── meal_grid_item.dart
+    ├── meals_grid.dart
     ├── search_field.dart
     └── status_views.dart
 ```
@@ -51,14 +77,10 @@ flutter run
 
 ## Screenshots
 
-| Категории | Пребарување категории | Јадења по категорија |
+| Почетен екран | Копчиња за омилени | Омилени рецепти |
 | --- | --- | --- |
-| ![Категории](screenshots/01_categories.jpg) | ![Пребарување категории](screenshots/02_category_search.jpg) | ![Јадења](screenshots/03_meals_grid.jpg) |
+| ![Категории](screenshots/01_categories.jpg) | ![Копчиња за омилени](screenshots/02_favorite_buttons.jpg) | ![Омилени рецепти](screenshots/03_favorites_screen.jpg) |
 
-| Пребарување јадења | Детален рецепт | Инструкции |
-| --- | --- | --- |
-| ![Пребарување јадења](screenshots/04_meal_search.jpg) | ![Рецепт](screenshots/05_recipe_detail.jpg) | ![Инструкции](screenshots/06_recipe_instructions.jpg) |
-
-| Рандом рецепт на денот |
-| --- |
-| ![Рандом рецепт](screenshots/07_random_recipe.jpg) |
+| Рецепт означен како омилен | Потсетник |
+| --- | --- |
+| ![Рецепт](screenshots/04_recipe_detail_favorite.jpg) | ![Потсетник](screenshots/05_reminder_screen.jpg) |

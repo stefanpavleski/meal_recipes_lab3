@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/meal.dart';
 import 'app_network_image.dart';
+import 'favorite_button.dart';
 
 class MealGridItem extends StatelessWidget {
   final Meal meal;
@@ -19,7 +20,19 @@ class MealGridItem extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(child: AppNetworkImage(url: meal.thumbnail)),
+            Expanded(
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  AppNetworkImage(url: meal.thumbnail),
+                  Positioned(
+                    top: 4,
+                    right: 4,
+                    child: FavoriteButton(meal: meal, onImage: true),
+                  ),
+                ],
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.all(8),
               child: Text(

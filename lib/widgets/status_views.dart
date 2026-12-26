@@ -45,8 +45,13 @@ class ErrorView extends StatelessWidget {
 
 class EmptyView extends StatelessWidget {
   final String message;
+  final IconData icon;
 
-  const EmptyView({super.key, required this.message});
+  const EmptyView({
+    super.key,
+    required this.message,
+    this.icon = Icons.search_off,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +62,7 @@ class EmptyView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              Icons.search_off,
+              icon,
               size: 48,
               color: Theme.of(context).colorScheme.outline,
             ),

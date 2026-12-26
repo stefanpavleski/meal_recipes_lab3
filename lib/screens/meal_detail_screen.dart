@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../models/meal.dart';
 import '../models/meal_detail.dart';
 import '../services/api_service.dart';
 import '../widgets/app_network_image.dart';
+import '../widgets/favorite_button.dart';
 import '../widgets/ingredients_list.dart';
 import '../widgets/status_views.dart';
 
@@ -118,11 +120,26 @@ class _MealDetailBody extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      meal.name,
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            meal.name,
+                            style: theme.textTheme.headlineSmall?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        FavoriteButton(
+                          meal: Meal(
+                            id: meal.id,
+                            name: meal.name,
+                            thumbnail: meal.thumbnail,
+                            category: meal.category,
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 8),
                     Wrap(

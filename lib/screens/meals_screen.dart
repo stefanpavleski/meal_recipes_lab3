@@ -4,10 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/meal.dart';
 import '../services/api_service.dart';
-import '../widgets/meal_grid_item.dart';
+import '../widgets/meals_grid.dart';
 import '../widgets/search_field.dart';
 import '../widgets/status_views.dart';
-import 'meal_detail_screen.dart';
 
 class MealsScreen extends StatefulWidget {
   final String category;
@@ -58,12 +57,6 @@ class _MealsScreenState extends State<MealsScreen> {
     _debounce = Timer(const Duration(milliseconds: 400), _reload);
   }
 
-  void _openMeal(Meal meal) {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => MealDetailScreen(mealId: meal.id)),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -95,24 +88,7 @@ class _MealsScreenState extends State<MealsScreen> {
                   );
                 }
 
-                return GridView.builder(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-                  gridDelegate:
-                      const SliverGridDelegateWithMaxCrossAxisExtent(
-                        maxCrossAxisExtent: 220,
-                        mainAxisSpacing: 12,
-                        crossAxisSpacing: 12,
-                        childAspectRatio: 0.8,
-                      ),
-                  itemCount: meals.length,
-                  itemBuilder: (context, index) {
-                    final meal = meals[index];
-                    return MealGridItem(
-                      meal: meal,
-                      onTap: () => _openMeal(meal),
-                    );
-                  },
-                );
+                return MealsGrid(meals: meals);
               },
             ),
           ),

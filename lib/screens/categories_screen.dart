@@ -5,8 +5,10 @@ import '../services/api_service.dart';
 import '../widgets/category_card.dart';
 import '../widgets/search_field.dart';
 import '../widgets/status_views.dart';
+import 'favorites_screen.dart';
 import 'meal_detail_screen.dart';
 import 'meals_screen.dart';
+import 'reminder_screen.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
@@ -38,6 +40,18 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     );
   }
 
+  void _openReminder() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const ReminderScreen()),
+    );
+  }
+
+  void _openFavorites() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const FavoritesScreen()),
+    );
+  }
+
   void _openCategory(Category category) {
     Navigator.of(context).push(
       MaterialPageRoute(
@@ -60,6 +74,16 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       appBar: AppBar(
         title: const Text('Категории'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.notifications_outlined),
+            tooltip: 'Потсетник',
+            onPressed: _openReminder,
+          ),
+          IconButton(
+            icon: const Icon(Icons.favorite),
+            tooltip: 'Омилени рецепти',
+            onPressed: _openFavorites,
+          ),
           IconButton(
             icon: const Icon(Icons.casino_outlined),
             tooltip: 'Рандом рецепт на денот',

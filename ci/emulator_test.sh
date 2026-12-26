@@ -40,8 +40,8 @@ sleep 3
 shot 05_notification_shade
 
 # Клик на нотификацијата -> треба да се отвори рандом рецепт
-adb shell input tap 540 420
-sleep 12
+adb shell input tap 500 676
+sleep 15
 shot 06_after_notification_tap
 
 adb shell dumpsys notification --noredact > "$OUT/dumpsys_notification.txt" 2>&1

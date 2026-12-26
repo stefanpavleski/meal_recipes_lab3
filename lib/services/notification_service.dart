@@ -154,7 +154,7 @@ class NotificationService extends ChangeNotifier {
       id: _reminderId,
       title: reminderTitle,
       body: reminderBody,
-      scheduledDate: tz.TZDateTime.now(tz.local).add(_untilNextReminder()),
+      scheduledDate: tz.TZDateTime.from(_nextReminder(), tz.local),
       notificationDetails: _details,
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time,
@@ -162,7 +162,10 @@ class NotificationService extends ChangeNotifier {
     );
   }
 
-  Duration _untilNextReminder() {
+  Duration _untilNextReminder() => _nextReminder().difference(DateTime.now());
+
+  /// Следното појавување на избраното време (денес или утре).
+  DateTime _nextReminder() {
     final now = DateTime.now();
     var next = DateTime(
       now.year,
@@ -172,6 +175,6 @@ class NotificationService extends ChangeNotifier {
       _settings.minute,
     );
     if (!next.isAfter(now)) next = next.add(const Duration(days: 1));
-    return next.difference(now);
+    return next;
   }
 }

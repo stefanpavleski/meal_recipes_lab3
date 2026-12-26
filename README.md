@@ -84,3 +84,11 @@ flutter run
 | Рецепт означен како омилен | Потсетник |
 | --- | --- |
 | ![Рецепт](screenshots/04_recipe_detail_favorite.jpg) | ![Потсетник](screenshots/05_reminder_screen.jpg) |
+
+Вклучен потсетник (web верзија):
+
+![Вклучен потсетник](screenshots/06_reminder_enabled.png)
+
+Нотификацијата „Рецепт на денот":
+
+![Нотификација](screenshots/07_notification.png)

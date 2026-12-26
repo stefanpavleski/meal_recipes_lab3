@@ -92,3 +92,12 @@ flutter run
 Нотификацијата „Рецепт на денот":
 
 ![Нотификација](screenshots/07_notification.png)
+
+### Android (емулатор, API 34)
+
+Снимени автоматски со GitHub Actions (`.github/workflows/android.yml`), кој
+ја компајлира апликацијата и ја пушта на Android емулатор.
+
+| Почетен екран | Вклучен потсетник | Нотификација | Клик на нотификацијата |
+| --- | --- | --- | --- |
+| ![Почетен екран](screenshots/android_01_home.png) | ![Вклучен потсетник](screenshots/android_02_reminder_enabled.png) | ![Нотификација](screenshots/android_03_notification.png) | ![Рецепт на денот](screenshots/android_04_recipe_from_notification.png) |

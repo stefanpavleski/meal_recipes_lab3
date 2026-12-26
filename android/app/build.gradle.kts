@@ -8,7 +8,8 @@ plugins {
 
 android {
     namespace = "com.example.meal_recipes"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications бара Android SDK 37 или понов.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
